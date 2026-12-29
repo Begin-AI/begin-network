@@ -17,7 +17,7 @@ No gate is claimed fully passed. The table defines target requirements; current 
 | E3 Window/social | Controlled exploration without moral ranking |
 | E4 Measured quality | Versioned multilingual corpus, false/missed matches, incompatible-method rejection |
 
-Before public repository release: choose code and patent license terms, review attribution and dependencies, scan for secrets and private source/data, and accurately label implemented features. Before personal-data participation: pass applicable privacy/authorization gates. Publication and live deployment are separate decisions.
+The source is released under the Apache License 2.0, with attribution and dependencies reviewed and the history scanned for secrets. Implemented features must stay accurately labeled. Before personal-data participation: pass applicable privacy/authorization gates. Publication and live deployment are separate decisions.
 
 ## Current experimental coverage
 

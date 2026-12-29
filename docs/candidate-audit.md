@@ -1,5 +1,7 @@
 # Independent experimental candidate audit
 
+**Update, December 2026:** the founder has since released the source under the Apache License 2.0. Remarks below about licensing or publication being undecided have been removed or updated; the dated technical findings are unchanged.
+
 Audit date: 2026-10-14. Inspected commit: `cc2b30cf13d5d1bf4a357eecb7e06be8f3816f5c`, with subsequent packaging repair at `117afaf` explicitly inspected during the audit. This is a requirement audit, not an external security certification or authorization to publish. No implementation files were changed by this reviewer.
 
 ## Finding
@@ -36,9 +38,9 @@ Read live GitHub run state using `gh run view 38516451571 --repo Begin-AI/begin-
 | Agent acquires runtime and produces/verifies signatures | Earlier exact-commit GitHub acquisition plus fresh candidate installation evidence. Candidate agent fetched `db98de18...`, used locked dependencies/noneditable installed wheel, ran 120 tests and CLI tamper/audience/replay checks. This is a separate agent on the shared host, not two independently administered agent products. |
 | Coordinators coordinate and goals complete | Current core tests cover independent OS processes/keys/state, signed routing, unavailable-peer failover and bounded worker result return. Output is genuinely computed by the fixture worker; PIDs/accounting are local instrumentation, not remote attestation. |
 | Different mechanisms tested with honest limits | Actual plaintext/learned/local-owner/MPC experiments exist. MPyC opens a boolean only to selected recipients under passive honest-majority assumptions; it does not establish malicious security or private global candidate enumeration. |
-| Publication hygiene | Secret/history and known-advisory records, separate model acquisition, dependency inventory, SECURITY and pending license decision are present. Scoped automated scans do not prove absence of secrets or establish legal clearance. |
+| Publication hygiene | Secret/history and known-advisory records, separate model acquisition, dependency inventory, SECURITY and license are present. Scoped automated scans do not prove absence of secrets or establish legal clearance. |
 
-The architecture consistently refers to the patent's local agents, coordinator routing, vector-method contracts and independently chosen verification. Semantic signatures remain separate from cryptographic authorship. No mandatory company signer was found in the examined fixtures or interfaces. This is architectural alignment evidence, not a legal patent-claim coverage analysis.
+The architecture consistently refers to the patent's local agents, coordinator routing, vector-method contracts and independently chosen verification. Semantic signatures remain separate from cryptographic authorship. No mandatory company signer was found in the examined fixtures or interfaces. This is architectural alignment evidence, not a legal analysis.
 
 ## Concrete technical closeout before freezing the experimental artifact
 
@@ -50,9 +52,7 @@ These are artifact/evidence closeout tasks. They do not justify silently replaci
 
 ## Owner/operator decisions, separate from technical defects
 
-Code/documentation licensing, patent treatment, contributor terms and final attribution/NOTICE remain unresolved. Public GitHub visibility was explicitly reserved for the founder. Those are required publication decisions, not bugs to bypass by inserting an inferred license.
-
-`SECURITY.md` also explicitly requires choosing a public reporting contact and supported-version policy before publication. Set a real owner-selected channel and a narrowly accurate experimental support policy; do not invent a security address or response guarantee. This is an operational publication decision, distinct from proving production security.
+Licensing, contributor terms, NOTICE, a reporting channel and a supported-version policy are now set: see `LICENSE`, `NOTICE`, `CONTRIBUTING.md` and `SECURITY.md`. They are operational choices, distinct from proving production security.
 
 ## Remaining broader requirements — not passed
 

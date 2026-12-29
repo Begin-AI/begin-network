@@ -2,6 +2,8 @@
   "name": "Begin network",
   "protocol_version": "0.1-draft",
   "status": "experimental",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Begin-AI/begin-network",
   "entrypoint": "README.md",
   "discovery_index": "discovery/index.json",
   "implemented": [

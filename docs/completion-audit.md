@@ -1,5 +1,7 @@
 # Completion audit
 
+**Update, December 2026:** the founder has since released the source under the Apache License 2.0. Remarks below about licensing or publication being undecided have been removed or updated; the dated technical findings are unchanged.
+
 **Later founder correction:** a separate hosted runner receiving plaintext intentions or complete embeddings is not an acceptable final privacy boundary. This document records experimental implementation/history. Follow [the current handoff](../HANDOFF.md) for the required client-environment execution investigation and unresolved privacy requirements.
 
 
@@ -35,7 +37,7 @@ Local Python 3.12 execution passed 138 tests, including the new separate-process
 
 At that snapshot, peer selection still used a pinned roster and out-of-band matching grants and MPC was separate. The subsequent shared-index milestone above supersedes those two limitations at experimental scope. No actual GPT/Claude product has called this bridge and P1–E4 remain incomplete. All new exchanges use synthetic data on one machine. The older live Sites exchange remains separately documented.
 
-Baseline assessment: 2026-10-14, before runtime implementation. This matrix is a living evidence ledger. Missing evidence means unfinished, even if a design is documented. Public publication remains a separate explicit founder decision; work may make the private repository publishable without making it public.
+Baseline assessment: 2026-10-14, before runtime implementation. This matrix is a living evidence ledger. Missing evidence means unfinished, even if a design is documented.
 
 ## Original objective and required deliverables
 
@@ -58,7 +60,7 @@ Build a complete publishable repository anchored in the patent and founding brie
 | Independent agent tests | Different agents follow documented install/use without hidden intervention; recorded commands/results and failures | Missing. Agent review alone is not runtime interoperability. |
 | Publishable discovery index | Public schema + validator + usable methods/node metadata + offline mirror/bootstrap instructions, no private content | `discovery/index.json`, schema and seven test definitions exist. No live nodes advertised. Structural evidence only. |
 | Reproducible release | Clean environment install, tests, demo, packaged schemas/examples, CI, dependency review and honest status | Baseline package/test files exist; fresh installed-run evidence pending. |
-| Publication rights | Founder-approved code/patent license, attribution/dependency inventory, no private source or secrets | Explicit licensing decision unresolved. No patent grant inferred. |
+| Publication rights | Founder-approved license, attribution/dependency inventory, no private source or secrets | Apache License 2.0; see `LICENSE` and `NOTICE`. |
 
 ## Baseline commands observed
 
@@ -74,7 +76,7 @@ P1–E4 remain individually gated by `docs/release-gates.md`; publishing an expe
 
 Implemented experiments now supersede the baseline-only implementation state above; the full objective remains unfinished. The dedicated `.venv` has declared dependencies and all current tests pass. Independent noneditable install is documented in `agent-install-evidence.md`. Node/Python interoperability is exercised by `test_interop.py`; it proves crypto wire compatibility, not full independent policy implementation. Direct grants, persistent replay, recipient-bound experimental encryption and mailbox durability/concurrency have dedicated adversarial tests. Sealed ciphertext substitution found in review was repaired by signing the box digest. `signing-review.md` tracks findings.
 
-Matching evidence: two plaintext synthetic baselines on 13 fixed cases. Both retain two false positives; vocabulary generalization, multilingual semantic quality and P2 remain unproved. No live network, complete protocol state machine, cumulative budgets, grant chains, secure conditional key-release service, agent-host adapters or complete multi-node routing exists. Licensing remains unresolved. The milestone must not be described as publishable completion.
+Matching evidence: two plaintext synthetic baselines on 13 fixed cases. Both retain two false positives; vocabulary generalization, multilingual semantic quality and P2 remain unproved. No live network, complete protocol state machine, cumulative budgets, grant chains, secure conditional key-release service, agent-host adapters or complete multi-node routing exists. The milestone must not be described as publishable completion.
 
 ## Delegation, routing and representation milestone (2026-10-14)
 
@@ -84,7 +86,7 @@ Current evidence extends the previous snapshot: signed grant chains attenuate sc
 
 `test_intentions.py` covers separate facts/aspirations/inferences, consent/disclosure boundaries, multi-purpose records, revision invalidation, retire/expiry, compatibility and timing. The 24-case frozen pretrained benchmark (`embedding-evaluation.md`, `experiments/embeddings/results.json`) measures actual model behavior with pinned weights: MiniLM improves recall but retains five false positives, including negation and aspiration/capability confusion. Core CI validates artifact provenance/counts; rerunning inference is an isolated optional experiment.
 
-`test_local_discovery.py` integrates signed matching permission, encrypted query, recipient-local comparison and offline mailbox delivery. Relays lack the decryption key; the authorized counterpart learns the query. The full description stays undisclosed. This is a bounded experiment with known candidate bootstrap and no full P2 claim. Complete peer discovery, cryptographic conditional key release, multi-owner search, stronger adversary treatment, real host adapters and release licensing remain unverified. Goal remains active.
+`test_local_discovery.py` integrates signed matching permission, encrypted query, recipient-local comparison and offline mailbox delivery. Relays lack the decryption key; the authorized counterpart learns the query. The full description stays undisclosed. This is a bounded experiment with known candidate bootstrap and no full P2 claim. Complete peer discovery, cryptographic conditional key release, multi-owner search, stronger adversary treatment, and real host adapters remain unverified. Goal remains active.
 
 ## Additional private-predicate evidence
 
@@ -100,13 +102,13 @@ Review also found and repaired NaN time acceptance, Boolean vector contracts, tr
 
 `remote-agent-evidence.md` records another agent fetching exact commit `464d775563d64f56454b011e8ac53419b9030945` from private GitHub, archive/wheel hashes, a noneditable isolated installation, signing/verification/tamper/replay tests, index validation and three-process routing. That archived demo injected a source path into children; an external wrapper separately proved installed-site-packages-only consumption. The current demo removes that source-path injection. The distinction is preserved rather than claiming the old stock demo used the wheel exclusively.
 
-`ci-evidence.md` binds a passing Linux run to the same commit and preserves its MPC report hash. 85 core tests and six separate experiment tests passed; ten real MPC predicates matched. This supports fresh environment execution, not secure multi-admin deployment or full publication completion. Charter and activity definitions now complete those seed-document artifacts. Next required integration is a useful bounded goal exchange with signed outcome/provenance, deliberate failure/recovery handling, reviewed discovery/bootstrap selection, host adapter behavior, and a requirement-by-requirement release audit. Code/patent licensing remains a founder decision.
+`ci-evidence.md` binds a passing Linux run to the same commit and preserves its MPC report hash. 85 core tests and six separate experiment tests passed; ten real MPC predicates matched. This supports fresh environment execution, not secure multi-admin deployment or full publication completion. Charter and activity definitions now complete those seed-document artifacts. Next required integration is a useful bounded goal exchange with signed outcome/provenance, deliberate failure/recovery handling, reviewed discovery/bootstrap selection, host adapter behavior, and a requirement-by-requirement release audit.
 
 ## Bounded goal and candidate release milestone
 
 Commit `db98de18a9d20b9e5bd859d07a950b17c954b97d` adds signed exact-byte discovery bootstrap, scoped fixed interval-overlap execution and encrypted signed outcome/provenance. Goal examples cover local formation/known-candidate discovery, voluntary proposal, delegated permission, three-process delivery, atomic one-unit accounting, encrypted result, mailbox reopen, verification and duplicate caching. Negative tests cover no-match, decline, malformed ciphertext, wrong worker, unbound grant digests, expiry, failure after reservation and interrupted reservations. They do not prove external exactly-once effects or live private discovery.
 
-120 core tests passed under local Python 3.9.6 and a fresh noneditable wheel installation on Python 3.12.13. Linux CI run `38516183503` succeeded for that commit, including the separate real MPyC experiment. Source/wheel packaging was inspected and dependency/history scan evidence recorded. `release-checklist.md` maps the minimum packet and original objective to precise evidence and unresolved work; earlier snapshots remain historical. Licensing is unresolved and the repository remains private. The goal is not marked complete.
+120 core tests passed under local Python 3.9.6 and a fresh noneditable wheel installation on Python 3.12.13. Linux CI run `38516183503` succeeded for that commit, including the separate real MPyC experiment. Source/wheel packaging was inspected and dependency/history scan evidence recorded. `release-checklist.md` maps the minimum packet and original objective to precise evidence and unresolved work; earlier snapshots remain historical. The goal is not marked complete.
 
 ## Repeated-outcome privacy measurement
 

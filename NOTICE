@@ -1,0 +1,9 @@
+Begin network
+Copyright 2026 Rima Al Shikh
+
+Originating vision: Rima Al Shikh, Begin AI.
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+Packages and model weights that are downloaded at install or run time are not
+part of this repository and keep their own licenses. See docs/dependencies.md.

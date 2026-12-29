@@ -1,12 +1,12 @@
 # Dependency and attribution inventory
 
-This is a dependency inventory, not a legal clearance certificate or a license grant. The final release must reconcile its chosen project license with these upstream terms. Packages and weights are downloaded separately; this repository does not vendor their implementations or model weights.
+Begin network is licensed under the Apache License 2.0. The components below keep their own terms. This is an inventory, not a legal clearance certificate. Packages and weights are downloaded separately; this repository does not vendor their implementations or model weights.
 
 | Component | Use | Upstream terms/source |
 |---|---|---|
 | Python | Runtime, tests and experiment drivers | Python Software Foundation license; python.org |
 | jsonschema 4.x | Public artifact schema validation | MIT; python-jsonschema/jsonschema |
-| jsonschema format-nongpl extras and transitive packages | URI/date-time validation | Each installed distribution's own notices; the nongpl extra avoids selecting GPL format packages |
+| jsonschema format-nongpl extras and transitive packages | URI/date-time validation | Each installed distribution's own notices; the nongpl extra avoids selecting GPL format packages. `fqdn` is MPL-2.0; the others found on 28 December 2026 were MIT, BSD, ISC or Apache-2.0 |
 | cryptography 50.0.2+ (below 51) | Ed25519, X25519, HKDF and AES-GCM | Dual Apache-2.0/BSD-3-Clause; pyca/cryptography. Binary wheels also carry bundled dependency notices |
 | Node.js built-in crypto | Independent signature interoperability harness | Node.js and bundled OpenSSL notices; no npm package dependency |
 | MCP Python SDK 2.3.0 | Optional participant tool adapter and process integration client | MIT; modelcontextprotocol/python-sdk. Python 3.11+ optional client extra; transitive versions and hashes in requirements-client.lock |

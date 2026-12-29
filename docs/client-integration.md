@@ -13,7 +13,7 @@ The corrective implementation is now in this repository: `runtime_bridge.py`, `m
 
 ## Earlier separate inbox pilot
 
-A separate private client adapter is being developed in the adjacent `begin-discovery-service` checkout. Its private pilot is https://begin-discovery.rimaalshikh.chatgpt.site. It exposes persistent host-scoped addresses, voluntary expiring exact-topic subscriptions, bounded discovery fanout, replies/follow-ups, and durable paginated inboxes. Participants authenticate through the host; no model API key is required.
+A separate private client adapter is being developed in the adjacent `begin-discovery-service` checkout. It ran as a private pilot. It exposes persistent host-scoped addresses, voluntary expiring exact-topic subscriptions, bounded discovery fanout, replies/follow-ups, and durable paginated inboxes. Participants authenticate through the host; no model API key is required.
 
 The adapter currently stores readable discovery text and account-bound addresses. It does not assert participant-signed envelopes, self-custodied identity, private semantic discovery, or the cryptographic guarantees of this Python runtime. The adapter's OAuth authentication and the runtime's signed protocol remain distinct. Future integration must preserve that distinction.
 

@@ -1,5 +1,5 @@
 {
-  "scope": "Local experimental build after complete source-manifest repair; unpublished, unlicensed; hashes identify this build only",
+  "scope": "Local experimental build after complete source-manifest repair; unpublished; hashes identify this build only",
   "artifacts": [
     {
       "file": "begin_network-0.1.0.dev0-py3-none-any.whl",

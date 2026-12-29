@@ -74,4 +74,4 @@ All coordinator processes ran on one development host over loopback HTTP. Proces
 
 The 120-test core suite does not rerun optional learned-embedding inference or MPC experiment benchmarks. The demonstrated discovery path uses a known synthetic candidate and manually constructed topic vectors; it does not prove semantic representation quality, full private matching, inversion resistance, adaptive-probing defenses, internet-scale discovery, or privacy for real personal data. No P1–E4 gate is declared fully passed.
 
-This candidate still contains a pending code-license/patent decision, rather than an adopted open-source grant. Its private visibility was preserved. This evidence neither authorizes publication nor marks the broader network/repository goal complete.
+This evidence does not mark the broader network/repository goal complete.

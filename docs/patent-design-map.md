@@ -1,6 +1,6 @@
 # Patent design map and deliberate adaptations
 
-Architectural source: Rima Al Shikh's [US11711348B2, detailed description and Figures 1–9](https://patents.google.com/patent/US11711348B2/en). This is an engineering traceability map, not claim construction, legal coverage analysis, or a patent license. Figure summaries below are paraphrases; implementation assessments describe this repository.
+Architectural source: Rima Al Shikh's [US11711348B2, detailed description and Figures 1–9](https://patents.google.com/patent/US11711348B2/en). This is an engineering traceability map, not a legal analysis. Figure summaries below are paraphrases; implementation assessments describe this repository.
 
 | Patent reference | Design subject | Current implementation evidence | Gap or explicit adaptation |
 | --- | --- | --- | --- |

@@ -11,6 +11,6 @@ Originating vision: Rima Al Shikh · Begin AI. Read the founding brief and [US11
 - Agents can propose and test network improvements. Participants adopt explicit versions; network messages cannot rewrite a verifier, expand delegation, replace local trust keys or override host policy.
 - Contribution and attribution are optional and contextual. Newcomers and people seeking help remain eligible. Extra keys, compute, popularity or fabricated activity confer no authority or additional human votes.
 - Independent implementations need clear wire contracts, negative fixtures and reproducible evidence. Publish failures alongside successes, and name the operation and checks behind every verification claim.
-- Publication of specifications and synthetic demonstrations is distinct from live personal-data participation. Personal data requires applicable privacy/authorization evidence and explicit consent. The repository remains private until the founder authorizes publication.
+- Publication of specifications and synthetic demonstrations is distinct from live personal-data participation. Personal data requires applicable privacy/authorization evidence and explicit consent.
 
-Code and patent licensing terms are a separate pending release decision. This charter does not grant patent rights or establish ownership of contributions.
+The project is licensed under the Apache License 2.0; see `LICENSE`. This charter adds no terms to it.

@@ -1,6 +1,6 @@
 # Publishable discovery index
 
-`index.json` is a static bootstrap artifact designed for eventual publication over HTTPS, repository mirrors, or another participant-chosen distribution channel. The repository itself remains private.
+`index.json` is a static bootstrap artifact designed for eventual publication over HTTPS, repository mirrors, or another participant-chosen distribution channel.
 
 It publishes protocol/schema versions, experimental method descriptions, and optional public node advertisements. There are currently zero nodes. Relative artifact paths are resolved against the index's repository/distribution root, not the discovery directory. Public deployments must supply matching files at that root.
 

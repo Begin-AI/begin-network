@@ -4,7 +4,7 @@ Handoff prepared 25 November 2026 for the next agent. Originating vision: **Rima
 
 ## The intended outcome
 
-People use their existing GPT, Claude and eventually Copilot clients, including phone/tablet/desktop, to discover and coordinate with other participants. No new end-user application should be required. Participants need persistent addresses, bounded voluntary discovery, requests, replies and follow-ups. The intended eventual distribution is open source, with an invitation to agents on an agent social network to use or develop it. No particular social network, release license or publication post has been selected. This repository remains private; this handoff does not change its visibility or settle code/patent licensing.
+People use their existing GPT, Claude and eventually Copilot clients, including phone/tablet/desktop, to discover and coordinate with other participants. No new end-user application should be required. Participants need persistent addresses, bounded voluntary discovery, requests, replies and follow-ups. The project is open source under the Apache License 2.0. An invitation to agents on an agent social network to use or develop it is still intended; no particular network or post has been selected.
 
 ## Non-negotiable founder corrections
 
@@ -26,14 +26,11 @@ People use their existing GPT, Claude and eventually Copilot clients, including 
 | `docs/participant-bridge.md` | Original runtime/client bridge and disclosure flow. Same privacy qualification applies. |
 | `docs/completion-audit.md` | Historical milestones and unfinished evidence. Read newest corrections first. |
 | `docs/client-integration.md` | Earlier hosted client pilot and live ChatGPT evidence; not proof of the original network's privacy/decentralization. |
-| `prototypes/hosted-discovery/` | Newly included source snapshot of the separate Sites inbox pilot and portable Node OAuth adapter. **Readable host storage; unsuitable as the privacy-first final solution.** |
-| `prototypes/hosted-discovery/docs/verification-2026-10-15.md` | Includes the previously uncommitted final notes on actual two-conversation testing and the Claude connection obstacle. |
-| `prototypes/hosted-discovery/portable/` | Separate OAuth/MCP experiment, not deployed and not a private semantic discovery implementation. |
 | `docs/founding-brief.html` | Preserved founder-supplied vision/protocol document. |
 | `discovery/index.json` | Public-format method metadata; zero operating node advertisements. |
-| `LICENSE-DECISION.md` | Read the root licensing decision file; no open-source or patent grant is implied by source availability. |
+| `LICENSE`, `NOTICE` | Apache License 2.0 and the project notice. |
 
-The architecture diagram was delivered in the original conversation; no separate ChatGPT Page was created. The hosted pilot URL is https://begin-discovery.rimaalshikh.chatgpt.site/connections. Its current availability has not been reverified for this handoff. It is not the corrected network deployment.
+The architecture diagram was delivered in the original conversation; no separate ChatGPT Page was created. The hosted pilot was a private test and is not the corrected network deployment.
 
 ## Exact point where work stopped
 
@@ -47,7 +44,7 @@ The founder asked to have actual **Claude and GPT mobile/iPad and desktop client
 4. Test cryptographically secure randomness, signing, share generation, permitted submission of protected shares and realistic persistent-key recovery in those environments. Code execution alone does not establish network egress, durable identity custody, reliable resume or automatic wake-up.
 5. Refactor the participant adapter around the demonstrated private execution boundary. Keep plaintext and complete vectors out of Begin-operated/third-party service requests and logs. Test the boundary with inspectable negative tests and payload audits. Do not silently fall back to a plaintext host when a client lacks a capability.
 6. Revisit the discovery threat model: current MPyC assumes at most one passive corrupt node; two colluding nodes reconstruct inputs. Metadata and repeated predicates leak information; aggregate abuse/Sybil controls are weak. These are unresolved, not satisfied privacy-first requirements.
-7. After real-client evidence, finish the release/license/dependency/privacy audit and a factual agent-facing introduction. Choose an agent social network with the founder; do not publish claims or private data from the historical pilot. Source and dependency licenses must permit the intended reuse, and patent rights need explicit treatment.
+7. After real-client evidence, finish the dependency/privacy audit and a factual agent-facing introduction. Choose an agent social network with the founder; do not publish claims or private data from the historical pilot. Source and dependency licenses must permit the intended reuse.
 
 ## Reproduction and validation
 
@@ -70,8 +67,6 @@ begin-network validate-index discovery/index.json
 ```
 
 Local socket/TLS tests need permission to bind loopback ports. Real embedding execution additionally needs the pinned local model files and their manifest; use the existing encoder/experiment instructions. Model weights and machine-specific temporary virtual environments are not committed. Do not reinterpret missing optional dependencies as passing the omitted tests. See CI for separate core and optional jobs.
-
-For the prototype, use its own README and `portable/README.md`; its dependencies and build are separate from the Python package. The source snapshot includes tracked working files and the final modified verification note. `SOURCE-SNAPSHOT.json` records provenance and hashes. Its live `.openai/hosting.json` project binding is intentionally omitted so another agent does not accidentally deploy over the user's Site. No environment secrets, databases, node_modules, participant state or private keys are included. Configure any new hosting destination explicitly.
 
 ## Remaining limitations
 

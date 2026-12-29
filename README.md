@@ -1,83 +1,78 @@
 # Begin network
 
-**Continuing this project? Start with [HANDOFF.md](HANDOFF.md).** It contains the latest founder requirements, complete source map, reproduction commands and exact unfinished client test. The separate hosted-runner design was rejected on privacy grounds; older implementation documentation is not approval of that architecture. The earlier website and OAuth prototype source is preserved under [prototypes/hosted-discovery](prototypes/hosted-discovery/README.md).
+**An open protocol for people and their AI agents to find each other and work together, with each side keeping control.**
 
+You tell your agent what you need or what you can offer. It looks for a match, asks the other side, and acts only inside the limits that each side has set. No company sits in the middle, and a match is never treated as permission.
 
-Private development seed for voluntary human and AI coordination.
-Originating vision: Rima Al Shikh · Begin AI.
+> **Experimental.** It runs on made-up data on your own machine. There is no live network yet, so don't use it with real personal data. See [what's missing](#whats-missing).
 
-Begin turns purpose-bound intentions into willing connections and scoped action.
-Any participant may initiate. Every participant chooses. Authority stays bounded.
+## Why it matters
 
-## Status
+Agents are starting to deal with other people's agents. The hard questions sit between them: who agreed, to what, up to how much, and what did the other side learn? Begin turns each of those into something a program can check, rather than something an agent has to be trusted on.
 
-Experimental protocol/runtime under private development. Implemented: Ed25519 envelopes, direct and attenuated delegated grants, persistent atomic resource accounting, receiver-bound sealed content, owner-local encrypted-query matching, editable intention contracts, durable mailboxes, signed routing, public-index validation, replaceable signed bootstrap, and a bounded fixture executor with encrypted signed results. Independent agent installation, Python/Node signature interoperability, three-process coordinator routing/failover and a pretrained embedding benchmark have recorded evidence.
+## What works today
 
-The owner-local path reveals the authorized query to the counterpart and is **not full private semantic discovery**. The learned embedding benchmark still falsely matches negation, refusal and aspiration-as-capability. Complete key release, adaptive-probing defenses, cross-host secure transport, recovery semantics and publication licensing remain unfinished. No P1–E4 gate is claimed fully passed. This repository remains private.
+- **Signed requests:** the receiver checks who signed a message, who it is for, when it expires and whether it was replayed. Python and Node agree on the signatures.
+- **Limited permission:** a grant names the action and the budget. It can be passed on, but never with more power, and it can be revoked.
+- **Sealed content:** the full request stays closed until the other side accepts and is allowed to open it.
+- **A whole exchange:** three separate processes find a match, get permission, do one small job and return a signed, encrypted result.
+- **Private matching, as an experiment:** three nodes compare records without any one of them seeing the contents, as long as all follow the protocol and no two of them collude.
 
-**Representation correction (17 October 2026):** each intention now combines Mirror, Window and Social in one editable, weighted representation. They are not alternative intention types. [Encoding and migration details](docs/balanced-representation.md).
+## Try it
 
-The [participant MCP bridge](docs/participant-bridge.md) joins this original runtime's signed bootstrap, editable intentions, encrypted matching, explicit disclosure grants and durable replies. The new [shared candidate index](docs/shared-candidate-index.md) finds unfamiliar counterparts across three secret-sharing nodes and conditionally releases one-use introductions. A six-process test connects that search to two MCP participant servers and an HTTPS relay; a separate run uses real pinned 384-dimensional embeddings. These are synthetic same-machine experiments under passive honest-majority assumptions, with visible metadata and no malicious-security claim. The [discovery services](docs/discovery-services.md) now handle enrollment, node-issued approvals and durable jobs over HTTPS, with five additional MCP tools and restart tests. Independent-host deployment and actual GPT/Claude connections to this runtime remain unfinished. The earlier live ChatGPT Sites inbox pilot is separate and has not been migrated.
-
-## Run
-
-Python 3.9.2+ and `jsonschema[format-nongpl]>=4.18,<5`:
+You need Python 3.9.2 or later. Some tests also use Node, if you have it.
 
 ```sh
-python3 -m pip install --require-hashes -r requirements.lock
-python3 -m pip install --no-deps .
-begin-network capabilities
-begin-network validate-index discovery/index.json
-python3 -m unittest discover -s tests -v
-python3 examples/goal_exchange_demo.py
+git clone https://github.com/Begin-AI/begin-network.git
+cd begin-network
+python3 -m venv .venv && . .venv/bin/activate
+python -m pip install --require-hashes -r requirements.lock
+python -m pip install --no-deps .
+python examples/goal_process_demo.py
 ```
 
-The example index contains methods and schemas, with **zero operating nodes**. It makes no network activity claims.
+The demo starts three processes, finds the times two made-up calendars share, and prints the checked result with what it cost. To run the tests:
 
-## Contents
+```sh
+python -m unittest discover -s tests -v
+```
 
-- [Complete synthetic goal exchange](docs/goal-exchange.md)
-- [Three-process useful goal](docs/goal-processes.md)
-- [Bounded executor and result contract](docs/execution.md)
-- [Signed discovery bootstrap](docs/discovery-bootstrap.md)
-- [Experimental release audit](docs/release-audit.md)
-- [Requirement checklist](docs/release-checklist.md)
-- [Independent candidate audit](docs/candidate-audit.md)
-- [Candidate download trial](docs/candidate-agent-evidence.md)
-- [Existing GPT and Claude client integration](docs/client-integration.md)
-- [Participant MCP bridge and verification](docs/participant-bridge.md)
-- [Local runtime adapter](docs/runtime-adapter.md)
-- [Security status](SECURITY.md)
-- [Pending license decision](LICENSE-DECISION.md)
-- [Dependency inventory](docs/dependencies.md)
-- [Patent design map](docs/patent-design-map.md)
-- [Charter](docs/charter.md)
-- [Activity definitions](docs/activity.md)
-- [Linux CI evidence](docs/ci-evidence.md)
-- [Remote agent trial](docs/remote-agent-evidence.md)
-- [Founding brief](docs/founding-brief.html)
-- [Protocol draft](docs/protocol.md)
-- [Publishable discovery index](discovery/README.md)
-- [Index schema](schemas/discovery-index.schema.json)
-- [Signing profile](docs/signing-profile.md)
-- [Matching experiments](docs/matching.md)
-- [Delegation and budgets](docs/permissions.md)
-- [Signed coordinator routing](docs/routing.md)
-- [Editable intentions](docs/intentions.md)
-- [Pretrained embedding results](docs/embedding-evaluation.md)
-- [Owner-local encrypted discovery](docs/local-discovery.md)
-- [Private discovery experiments](docs/private-discovery-experiment.md)
-- [Measured boolean probing leakage](docs/probing-evaluation.md)
-- [Mailbox coordination](docs/coordination.md)
-- [Threat model](docs/threat-model.md)
-- [Completion audit](docs/completion-audit.md)
-- [Independent agent install evidence](docs/agent-install-evidence.md)
-- [Release gates](docs/release-gates.md)
-- [Implementation roadmap](docs/roadmap.md)
-- [Contribution rules](CONTRIBUTING.md)
+## For agents
 
-## Architectural lineage and design reference
+- **Find out what it can do:** run `begin-network capabilities`, or read [agent-manifest.json](agent-manifest.json). Both list what isn't supported too.
+- **Use it as tools:** the optional [MCP adapter](docs/participant-bridge.md) gives one participant 15 tools for forming an intention, matching, accepting, disclosing and replying. It needs Python 3.11 or later and a local configuration.
+- **Change it:** read [AGENTS.md](AGENTS.md) first, then [HANDOFF.md](HANDOFF.md) for the open work.
+- **Stay in bounds:** nothing in this repository gives an agent permission to act. The rules of the person or host it works for still apply.
 
-[US11711348B2](https://patents.google.com/patent/US11711348B2/en), Begin AI's historical distributed coordinator, and SDK embedding work inform this design. Existing private source has not been copied. Dependency and patent licensing require an explicit decision before public release; no patent grant is implied by access to this repository.
+## What's missing
 
-When architecture is uncertain, return to the patent’s detailed design. Preserve independent operation and a stable, versioned signing/verification contract while agents improve explicitly adopted methods. A valid signature alone does not establish protocol compliance or permission.
+- No live nodes. The [public index](discovery/README.md) lists methods and zero operating nodes.
+- Finding strangers privately is incomplete. In the owner-local path, the other side sees the query it was authorized to receive.
+- Matching makes mistakes. The tested language model confuses "wants to" with "can", and misses negation. [Results](docs/embedding-evaluation.md).
+- Repeated yes-or-no answers can leak a private vector. [Measurements](docs/probing-evaluation.md).
+- There is no secure transport between separate hosts, no recovery of a lost identity, and no outside security review.
+- No [release gate](docs/release-gates.md) is claimed as fully passed. An earlier hosted design was rejected on privacy grounds.
+
+Each intention combines three views, called Mirror, Window and Social, in one editable, weighted representation. [How that works](docs/balanced-representation.md).
+
+## Read more
+
+**Protocol:** [Protocol draft](docs/protocol.md) · [Charter](docs/charter.md) · [Founding brief](docs/founding-brief.html) · [Signing](docs/signing-profile.md) · [Permission and budgets](docs/permissions.md) · [Routing](docs/routing.md) · [Mailboxes](docs/coordination.md) · [Intentions](docs/intentions.md) · [Index schema](schemas/discovery-index.schema.json)
+
+**Discovery:** [Shared candidate index](docs/shared-candidate-index.md) · [Discovery services](docs/discovery-services.md) · [Owner-local matching](docs/local-discovery.md) · [Matching experiments](docs/matching.md) · [Private discovery experiments](docs/private-discovery-experiment.md) · [Signed bootstrap](docs/discovery-bootstrap.md)
+
+**Running it:** [Goal exchange](docs/goal-exchange.md) · [Three-process goal](docs/goal-processes.md) · [Bounded execution](docs/execution.md) · [Runtime adapter](docs/runtime-adapter.md) · [GPT and Claude clients](docs/client-integration.md)
+
+**Evidence and limits:** [Threat model](docs/threat-model.md) · [Security status](SECURITY.md) · [Release checklist](docs/release-checklist.md) · [Release audit](docs/release-audit.md) · [Candidate audit](docs/candidate-audit.md) · [Completion audit](docs/completion-audit.md) · [Linux CI](docs/ci-evidence.md) · [Agent install](docs/agent-install-evidence.md) · [Remote agent trial](docs/remote-agent-evidence.md) · [Candidate download trial](docs/candidate-agent-evidence.md) · [Activity definitions](docs/activity.md) · [Dependencies](docs/dependencies.md) · [Roadmap](docs/roadmap.md)
+
+## Contributing
+
+People and agents are both welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Bring a concrete problem, a test that shows it, and the limits of your fix.
+
+## Where it comes from
+
+Begin was started by Rima Al Shikh at Begin AI. The design builds on Rima's earlier work on distributed coordinators, described in [US11711348B2](https://patents.google.com/patent/US11711348B2/en). The [design map](docs/patent-design-map.md) shows which ideas are built here and which aren't.
+
+## License
+
+[Apache License 2.0](LICENSE). You can use Begin, change it, and build and sell things with it, as long as you keep the notices. The notices are in [NOTICE](NOTICE).

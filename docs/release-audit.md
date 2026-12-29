@@ -1,5 +1,7 @@
 # Experimental repository release audit
 
+**Update, December 2026:** the founder has since released the source under the Apache License 2.0. Remarks below about licensing or publication being undecided have been removed or updated; the dated technical findings are unchanged.
+
 Assessment on 2026-10-14 at checked-out commit `2e7e9b986ce5e86a22ee5bb38d087dd5ac7b50af`. This audit distinguishes a publishable experimental repository from a live personal-data network. It does **not** declare either ready, authorize publication, or close the user's broader active goal.
 
 ## Required scope and release distinction
@@ -26,7 +28,7 @@ Observed: **85 core tests passed**; index structurally valid with **5 methods an
 | Founder/patent direction | `AGENTS.md`, founding brief, `charter.md`, `protocol.md` | Present; no mandatory company signer/gateway; semantic signatures distinguished from cryptographic authenticity. Full patent implementation is not claimed. |
 | Stable experimental protocol | Envelope schema; `signing-profile.md`, permissions/routing specs; negative tests | Implemented profile and target protocol distinguished. Entire message-family/state-machine target is not implemented. |
 | Public discovery index | `discovery/index.json`, schema, validator, `discovery/README.md` | Five experimental methods, no private intentions, zero node advertisements, alternate distribution described. Signatures/freshness/certification are not implemented. |
-| Agent-accessible release packet | README, manifest, charter, CONTRIBUTING, activity definition | Present; manifest grants no authority. Source and patent licensing remain pending. |
+| Agent-accessible release packet | README, manifest, charter, CONTRIBUTING, activity definition | Present; manifest grants no authority. |
 | Runtime remote acquisition | `remote-agent-evidence.md` | Agent actually downloaded GitHub commit `464d775...`, built noneditable runtime in fresh Python 3.12, recorded archive/wheel hashes, checked installed files. Authorized private acquisition, not anonymous public availability. |
 | Produce/verify signatures | Remote agent CLI evidence; `test_envelope.py`, `test_interop.py` | Current-time signing/pinned-key acceptance, tamper/replay rejection; Python/Node cryptographic interoperability. Not two complete independent policy implementations. |
 | Independent agent scrutiny | Install evidence, signing/permission/discovery reviews | Separately delegated agents executed probes and found repaired flaws. Shared physical host and common runtime remain explicit limits. |
@@ -42,13 +44,11 @@ Observed: **85 core tests passed**; index structurally valid with **5 methods an
 
 These are completion tasks, not reasons to conflate experimental publication with a finished live network:
 
-1. **Resolve publication rights with the founder.** There is no inspected code LICENSE or patent permission grant. Select code licensing and explicit patent treatment, retain authorship, and inventory dependency/model/experiment notices. Apache-licensed model weights do not grant rights to the Begin protocol patent. This audit cannot choose or infer those permissions.
+1. **License and notices.** Done: Apache License 2.0, with authorship retained and dependency, model and experiment notices inventoried.
 2. **Complete one coherent bounded synthetic goal walkthrough.** Starting from the downloaded installed runtime, show formation/representation, selected-candidate discovery, voluntary proposal/authorization, permitted full-request opening, bounded useful computation or human/agent response, signed acknowledgment/receipt, disconnection/later retrieval, and expiry. Preserve no-match, decline/revocation, replay, resource-limit and wrong-recipient failures. This may honestly use known synthetic candidates and experimental matching; it must not claim full P2. Existing component tests are useful evidence but not a substitute for this requested exchange.
 3. **Reconcile current-state release documentation.** Historical completion audit entries and dated evidence must remain history, while entrypoint docs accurately identify implemented versus proposed mechanisms. For example, `signing-profile.md` still lists delegation/revocation distribution as future work despite a newer opt-in implementation; private-discovery planning describes proposed paths beside actual MPyC results. Make the implemented profiles and unimplemented targets easy to distinguish. The roadmap's remote-acquisition item now has evidence and should be updated without rewriting old snapshots.
 4. **Prepare a concrete, reviewable release candidate.** Build and inspect package contents, document the supported clean install and one-command synthetic walkthrough, run current CI at the actual candidate commit, collect artifact hashes/dependency notices, validate all linked/index artifacts, and perform a scoped secret/private-source/private-data audit including history. Existing read-only legacy references must not be copied into publication. No completed secret/history audit was inspected here.
 5. **Attach a requirement-level experimental release checklist.** Map every minimum packet item and user-requested test to exact commands/artifacts and named limits; mark P1–E4 partial rather than uniformly passed. An external security assessment can be listed as pending for an experimental release; it must precede stronger security claims, not be silently implied by internal agent review.
-
-The founder explicitly requested private development first; public visibility remains a separate founder decision after a concrete candidate is ready. Resolving a license does not itself authorize changing visibility.
 
 ## Required before stronger network claims or personal data
 
@@ -58,15 +58,15 @@ These remain real design requirements, even if the founder chooses to publish ea
 
 Native iPad/mobile packaging, MCP or other agent-host adapters beyond the current Python runner, additional embeddings, MASCOT/TenSEAL comparison, high-scale nearest-neighbor search, federation of live operators, distributed financial settlement, reputation/rewards, voting, and arbitrary remote-code execution can follow explicit scope and additional gates. They are not silently promised by the current runner. The early repository should expose interfaces and unsupported status rather than introduce a mandatory central service to simulate completeness.
 
-The current repository has substantial measurable experimental foundations. Rights, a coherent useful goal walkthrough, documentation reconciliation, and candidate packaging/audit evidence remain before this audit could support a complete publishable experimental release. Full live deployment remains a separate, larger verification scope.
+The current repository has substantial measurable experimental foundations. A coherent useful goal walkthrough, documentation reconciliation, and candidate packaging/audit evidence remain before this audit could support a complete publishable experimental release. Full live deployment remains a separate, larger verification scope.
 
 ## Subsequent candidate reconciliation
 
-The baseline audit above is historical. Subsequent work adds exact-byte signed index bootstrap with pinned publisher keys, freshness and contract checks; a coherent synthetic goal exchange; three-process bounded execution and delayed mailbox result verification; task, grant and result schemas; hash-locked core dependencies; SECURITY and licensing-decision documents; and source/wheel packaging. The core suite now has 120 tests. Source distribution includes the protocol documents, index, demonstrations and experiment sources; the wheel includes runtime and all five schemas. Build hashes are in `package-build-evidence.json`. These local artifacts are not published releases.
+The baseline audit above is historical. Subsequent work adds exact-byte signed index bootstrap with pinned publisher keys, freshness and contract checks; a coherent synthetic goal exchange; three-process bounded execution and delayed mailbox result verification; task, grant and result schemas; hash-locked core dependencies; a SECURITY document; and source/wheel packaging. The core suite now has 120 tests. Source distribution includes the protocol documents, index, demonstrations and experiment sources; the wheel includes runtime and all five schemas. Build hashes are in `package-build-evidence.json`. These local artifacts are not published releases.
 
 Gitleaks 8.30.1 scanned all six existing commits and the candidate staged changes with redaction. Three historical generic-key findings were independently verified as SHA256 values of pinned public MiniLM tokenizer files. `.gitleaksignore` permits only those exact historical fingerprints; rescans reported no remaining findings. This automated scope is evidence, not proof of absence of secrets or a legal review. Core dependency audit reports no known advisories in the updated lock.
 
-Licensing and patent grants remain undecided. Full private discovery, malicious-secure computation, independently administered transport and live personal-data safety remain unsupported. The repository stays private pending founder decisions.
+Full private discovery, malicious-secure computation, independently administered transport and live personal-data safety remain unsupported.
 
 ### Source-release repair
 
